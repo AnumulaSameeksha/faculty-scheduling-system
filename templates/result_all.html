@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Faculties – 3 Hour Free Slots</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e9eff6, #f5f7fb);
+            margin: 0;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .download {
+            background: #16a34a;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .download:hover {
+            background: #15803d;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border-top: 6px solid #2563eb;
+            padding: 18px 20px;
+        }
+
+        .faculty-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .day {
+            margin-top: 10px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .slot {
+            margin-left: 15px;
+            margin-top: 4px;
+            background: #e0ecff;
+            color: #1e40af;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .no-slot {
+            margin-left: 15px;
+            font-size: 13px;
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        .back {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            text-decoration: none;
+            background: #1e40af;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+<h2>3-Hour Free Slots – All Faculties</h2>
+
+<div class="actions">
+    <a href="/download_3hr_free_slots_excel" class="download">⬇ Download Excel</a>
+</div>
+
+<div class="grid">
+    {% for faculty, days in all_results.items() %}
+    <div class="card">
+        <div class="faculty-name">{{ faculty }}</div>
+
+        {% for day, slots in days.items() %}
+            <div class="day">{{ day }}</div>
+
+            {% if slots %}
+                {% for s in slots %}
+                    <div class="slot">{{ s }}</div>
+                {% endfor %}
+            {% else %}
+                <div class="no-slot">No 3-hour free slot</div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+<a href="/" class="back">⬅ Back to Faculty Selection</a>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Free Slots</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e9eff6, #f5f7fb);
+            margin: 0;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 30px;
+        }
+
+        /* GRID FOR DAYS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* DAY CARD */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border-top: 6px solid #2563eb;
+        }
+
+        .day-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-top: 10px;
+            margin-bottom: 6px;
+        }
+
+        /* SLOT CHIP */
+        .slot {
+            display: inline-block;
+            background: #e0ecff;
+            color: #1e40af;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 4px 6px 4px 0;
+        }
+
+        .no-slot {
+            font-size: 13px;
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        /* BACK BUTTON */
+        .back {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .back:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Faculty Name: {{ faculty }}</h2>
+
+<div class="grid">
+    {% for day, slots in daywise.items() %}
+    <div class="card">
+        <div class="day-title">{{ day }}</div>
+
+        <div class="section-title">1-Hour Free Slots</div>
+        {% if slots.one %}
+            {% for s in slots.one %}
+                <span class="slot">{{ s }}</span>
+            {% endfor %}
+        {% else %}
+            <div class="no-slot">No 1-hour free slots</div>
+        {% endif %}
+
+        <div class="section-title">3-Hour Free Slots</div>
+        {% if slots.three %}
+            {% for s in slots.three %}
+                <span class="slot">{{ s }}</span>
+            {% endfor %}
+        {% else %}
+            <div class="no-slot">No 3-hour free slots</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<a href="/" class="back">⬅ Back to Faculty Selection</a>
+
+</body>
+</html>

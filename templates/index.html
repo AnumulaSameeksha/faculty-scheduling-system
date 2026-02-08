@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Scheduling System</title>
+
+    <style>
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e9eff6, #f5f7fb);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 35px 40px;
+            width: 900px;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+            border-top: 6px solid #1e3a8a;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 30px;
+        }
+
+        /* MAIN GRID */
+        .forms {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* RIGHT SIDE STACK */
+        .right-stack {
+            display: grid;
+            grid-template-rows: auto auto;
+            gap: 30px;
+        }
+
+        .box {
+            padding: 22px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #c7d2fe;
+        }
+
+        .box h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #374151;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #94a3b8;
+            outline: none;
+            background: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 11px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37,99,235,0.35);
+        }
+
+        .upload {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .upload button {
+            padding: 10px 22px;
+            background: #1e293b;
+            color: white;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                width: 90%;
+            }
+
+            .forms {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Faculty Scheduling System</h2>
+
+    <div class="forms">
+
+        <!-- LEFT: FACULTY FREE SLOT FINDER (UNCHANGED) -->
+        <div class="box">
+            <h3>Faculty Free Slot Finder</h3>
+
+            <form method="POST" action="/result">
+                <label>Select Faculty</label>
+                <select name="faculty" required>
+                    <option value="" disabled selected>Select Faculty</option>
+                    <option value="all">All</option>
+                    {% for f in faculties %}
+                        <option value="{{ f['faculty'] }}">{{ f['faculty'] }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">View Free Slots</button>
+            </form>
+        </div>
+
+        <!-- RIGHT: STACKED BOXES -->
+        <div class="right-stack">
+
+            <!-- 2:15–4:15 (UNCHANGED) -->
+            <div class="box">
+                <h3>Faculties free between 2:15 – 4:15</h3>
+
+                <form method="POST" action="/free_215_415">
+                    <label>Select Day</label>
+                    <select name="day" required>
+                        <option value="" disabled selected>Select Day</option>
+                        <option value="all">All Days</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                    </select>
+
+                    <button type="submit">View Free Faculties</button>
+                </form>
+            </div>
+
+            <!-- ✅ NEW: 9:30–1:40 (ADDED ONLY) -->
+            <div class="box">
+                <h3>Faculties free between 9:30 – 1:40</h3>
+
+                <form method="POST" action="/free_930_140">
+                    <label>Select Day</label>
+                    <select name="day" required>
+                        <option value="" disabled selected>Select Day</option>
+                        <option value="all">All Days</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                    </select>
+
+                    <button type="submit">View Free Faculties</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="upload">
+        <a href="/upload">
+            <button>Upload New Timetables</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

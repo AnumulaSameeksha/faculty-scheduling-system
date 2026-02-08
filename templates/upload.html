@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Timetables</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e9eff6, #f5f7fb);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 35px 40px;
+            width: 450px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border-top: 6px solid #1e3a8a;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #1e293b;
+        }
+
+        label {
+            font-weight: 600;
+            color: #374151;
+            display: block;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 18px;
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .message {
+            display: none;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #065f46;
+            border: 1px solid #22c55e;
+        }
+
+        .go-btn {
+            display: none;
+            margin-top: 15px;
+            background: #16a34a;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Upload Timetables (Excel)</h2>
+
+    <form id="uploadForm">
+        <label>Select Excel Files</label>
+        <input type="file" name="files[]" accept=".xlsx" multiple required>
+
+        <button type="submit">Upload Timetables</button>
+    </form>
+
+    <div id="message" class="message"></div>
+    <a href="/" id="goIndex" class="go-btn">Go to Faculty Selection</a>
+</div>
+
+<script>
+    const form = document.getElementById("uploadForm");
+    const messageBox = document.getElementById("message");
+    const goBtn = document.getElementById("goIndex");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch("/upload", {
+            method: "POST",
+            body: formData
+        })
+        .then(res => res.text())
+        .then(msg => {
+            messageBox.style.display = "block";
+            messageBox.className = "message success";
+            messageBox.innerText = msg;
+            goBtn.style.display = "inline-block";
+            form.reset();
+        });
+    });
+</script>
+
+</body>
+</html>
